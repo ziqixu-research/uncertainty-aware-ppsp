@@ -3,6 +3,17 @@
 [![Paper](https://img.shields.io/badge/IMWUT-2025-blue)](https://doi.org/10.1145/3729488)
 [![Tests](https://github.com/ziqixu-research/uncertainty-aware-ppsp/actions/workflows/tests.yml/badge.svg)](https://github.com/ziqixu-research/uncertainty-aware-ppsp/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Data: 100% synthetic](https://img.shields.io/badge/data-100%25%20synthetic-orange)](#synthetic-data-only)
+
+<a id="synthetic-data-only"></a>
+
+> [!IMPORTANT]
+> **All data in this repository are synthetic. No patient data are included.**
+> Every data set used by the code, tests and notebooks is generated at run time by `make_synthetic_cohort()` in
+> [`ppsp_uq.synthetic`](src/ppsp_uq/synthetic.py); synthetic patient IDs start with `SYN`.
+> The generator's settings come from aggregate statistics reported in the published paper (e.g. cohort size,
+> outcome prevalence) or were chosen for illustration; no patient-level records from the study cohort were used.
+> Results computed on these data illustrate the method and **do not reproduce the paper's findings**.
 
 Reference implementation of
 
