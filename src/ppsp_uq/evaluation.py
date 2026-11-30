@@ -1,4 +1,4 @@
-"""Cross-validation helpers: preprocessing is always fit inside each training fold."""
+"""Cross-validation helper: preprocessing is always fit inside each training fold."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from sklearn.model_selection import StratifiedKFold
 from .model import UncertaintyAwareClassifier
 from .preprocessing import MultiViewPreprocessor
 
-__all__ = ["cross_val_predict_multiview", "cross_val_predict_early_fusion"]
+__all__ = ["cross_val_predict_multiview"]
 
 
 def _subset(views: Mapping[str, pd.DataFrame], idx, names=None):
@@ -51,31 +51,3 @@ def cross_val_predict_multiview(
             out.loc[rows, f"u_{v}"] = u
     return out
 
-
-def cross_val_predict_early_fusion(
-    views: Mapping[str, pd.DataFrame],
-    y,
-    estimator_factory: Callable,
-    n_splits: int = 10,
-    random_state: int = 0,
-    binary_views: Sequence[str] = ("diagnosis",),
-    oversample: bool = True,
-) -> np.ndarray:
-    """Baseline: same per-view preprocessing, then concatenate and fit one sklearn model."""
-    y = pd.Series(np.asarray(y), index=next(iter(views.values())).index)
-    proba = np.zeros(len(y))
-    rng = np.random.default_rng(random_state)
-    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
-    for tr, te in skf.split(np.zeros(len(y)), y):
-        prep = MultiViewPreprocessor(binary_views=binary_views)
-        Xtr = np.hstack(list(prep.fit_transform(_subset(views, tr), y.iloc[tr]).values()))
-        Xte = np.hstack(list(prep.transform(_subset(views, te)).values()))
-        ytr = y.iloc[tr].values
-        if oversample:
-            pos, neg = np.where(ytr == 1)[0], np.where(ytr == 0)[0]
-            minority, majority = (pos, neg) if len(pos) < len(neg) else (neg, pos)
-            extra = rng.choice(minority, len(majority) - len(minority), replace=True)
-            idx = np.r_[np.arange(len(ytr)), extra]
-            Xtr, ytr = Xtr[idx], ytr[idx]
-        proba[te] = estimator_factory().fit(Xtr, ytr).predict_proba(Xte)[:, 1]
-    return proba

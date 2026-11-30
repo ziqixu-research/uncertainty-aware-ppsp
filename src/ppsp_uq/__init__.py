@@ -6,7 +6,7 @@ Reference implementation for:
     https://doi.org/10.1145/3729488
 """
 
-from .evaluation import cross_val_predict_early_fusion, cross_val_predict_multiview
+from .evaluation import cross_val_predict_multiview
 from .fusion import alpha_to_opinion, dempster_combine, dempster_combine_pair
 from .metrics import evaluate, metrics_at_sensitivity, referral_curve, uncertainty_threshold_curve
 from .model import Prediction, UncertaintyAwareClassifier
@@ -30,5 +30,4 @@ __all__ = [
     "uncertainty_threshold_curve",
     "referral_curve",
     "cross_val_predict_multiview",
-    "cross_val_predict_early_fusion",
 ]

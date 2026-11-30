@@ -27,7 +27,7 @@ flowchart LR
     OA & OB & OC & OD & OE --> F{{Dempster's rule}} --> G["risk + uncertainty"]
 ```
 
-In the paper's prospective cohort of 782 surgical patients, the model reached **AUROC 0.739 / AUPRC 0.514**, beating early-, intermediate- and late-fusion baselines while being the best calibrated (Brier 0.202). Its uncertainty was informative: discrimination was substantially higher on low-uncertainty patients.
+In the paper's prospective cohort of 782 surgical patients, the model reached **AUROC 0.739 / AUPRC 0.514** with well-calibrated risk estimates (Brier 0.202, log loss 0.613). Its uncertainty was informative: discrimination was substantially higher on low-uncertainty patients.
 
 ## Installation
 
@@ -64,7 +64,7 @@ Use your own data by passing one `pandas.DataFrame` per view (same patient index
 | Notebook | What it shows |
 |---|---|
 | [`01_quickstart.ipynb`](examples/01_quickstart.ipynb) | Dempster fusion by hand, training the model, reading per-patient, per-view uncertainty |
-| [`02_paper_analyses.ipynb`](examples/02_paper_analyses.ipynb) | The paper's evaluation protocol: 10-fold CV vs. early-fusion baselines, metrics at 85% sensitivity, calibration, uncertainty-threshold analysis, per-view and incremental-view studies |
+| [`02_paper_analyses.ipynb`](examples/02_paper_analyses.ipynb) | The paper's evaluation protocol: stratified 10-fold CV, metrics at 85% sensitivity, calibration, uncertainty-threshold analysis, per-view and incremental-view studies |
 
 <p align="center"><img src="docs/uncertainty_threshold.png" width="520" alt="AUROC and AUPRC increase as only lower-uncertainty patients are kept"></p>
 <p align="center"><sub>Keeping only patients below an uncertainty threshold raises AUROC and AUPRC (synthetic data, cf. Fig. 2 of the paper).</sub></p>
@@ -82,7 +82,7 @@ src/ppsp_uq/
   model.py          UncertaintyAwareClassifier (scikit-learn style API)
   preprocessing.py  EMA summary statistics; per-view imputation, r > 0.9 filter, univariate selection
   metrics.py        AUROC/AUPRC, metrics at fixed sensitivity, calibration, uncertainty-threshold curves
-  evaluation.py     leakage-free cross-validation for the model and early-fusion baselines
+  evaluation.py     leakage-free cross-validation (preprocessing fit inside each fold)
   synthetic.py      synthetic multi-view cohort generator
 examples/           Jupyter notebooks
 tests/              unit tests (pytest)
