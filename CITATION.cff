@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "ppsp-uq: Uncertainty-aware fusion of mobile sensing and clinical data"
+authors:
+  - family-names: Xu
+    given-names: Ziqi
+repository-code: "https://github.com/ziqixu-research/uncertainty-aware-ppsp"
+license: MIT
+version: 0.1.0
+preferred-citation:
+  type: article
+  title: "Incorporating Uncertainty in Predictive Models Using Mobile Sensing and Clinical Data: A Case Study on Persistent Post-Surgical Pain"
+  authors:
+    - family-names: Xu
+      given-names: Ziqi
+    - family-names: Zhang
+      given-names: Jingwen
+    - family-names: Haroutounian
+      given-names: Simon
+    - family-names: Liu
+      given-names: Hanyang
+    - family-names: Cao
+      given-names: Zihan
+    - family-names: Messner
+      given-names: Gabrielle Rose
+    - family-names: Alaverdyan
+      given-names: Harutyun B.
+    - family-names: Ahuja
+      given-names: Saivee
+    - family-names: Koshy
+      given-names: Rahual
+    - family-names: Hanns
+      given-names: Joel
+    - family-names: Frumkin
+      given-names: Madelyn
+    - family-names: Rodebaugh
+      given-names: Thomas L.
+    - family-names: Lu
+      given-names: Chenyang
+  journal: "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies"
+  volume: 9
+  issue: 2
+  start: 58
+  year: 2025
+  doi: "10.1145/3729488"
