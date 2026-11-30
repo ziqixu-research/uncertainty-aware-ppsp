@@ -1,4 +1,12 @@
-"""Evidential deep learning loss (Sensoy et al., 2018), as used in Eq. 2 of the paper."""
+"""Evidential deep learning loss, as used in Eq. 2 of the paper.
+
+References
+----------
+Sensoy, Kaplan, Kandemir. "Evidential Deep Learning to Quantify Classification
+Uncertainty." NeurIPS 2018. https://arxiv.org/abs/1806.01768
+Han, Zhang, Fu, Zhou. "Trusted Multi-View Classification." ICLR 2021.
+https://github.com/Han-Zongbo/TMC
+"""
 
 from __future__ import annotations
 

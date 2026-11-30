@@ -43,3 +43,47 @@ preferred-citation:
   start: 58
   year: 2025
   doi: "10.1145/3729488"
+references:
+  - type: conference-paper
+    title: "Trusted Multi-View Classification"
+    authors:
+      - family-names: Han
+        given-names: Zongbo
+      - family-names: Zhang
+        given-names: Changqing
+      - family-names: Fu
+        given-names: Huazhu
+      - family-names: Zhou
+        given-names: Joey Tianyi
+    conference:
+      name: "International Conference on Learning Representations (ICLR)"
+    year: 2021
+    url: "https://openreview.net/forum?id=OOsR8BzCnl5"
+    repository-code: "https://github.com/Han-Zongbo/TMC"
+  - type: article
+    title: "Trusted Multi-View Classification with Dynamic Evidential Fusion"
+    authors:
+      - family-names: Han
+        given-names: Zongbo
+      - family-names: Zhang
+        given-names: Changqing
+      - family-names: Fu
+        given-names: Huazhu
+      - family-names: Zhou
+        given-names: Joey Tianyi
+    journal: "IEEE Transactions on Pattern Analysis and Machine Intelligence"
+    year: 2022
+    repository-code: "https://github.com/Han-Zongbo/TMC"
+  - type: conference-paper
+    title: "Evidential Deep Learning to Quantify Classification Uncertainty"
+    authors:
+      - family-names: Sensoy
+        given-names: Murat
+      - family-names: Kaplan
+        given-names: Lance
+      - family-names: Kandemir
+        given-names: Melih
+    conference:
+      name: "Advances in Neural Information Processing Systems (NeurIPS)"
+    year: 2018
+    url: "https://arxiv.org/abs/1806.01768"

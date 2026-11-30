@@ -16,6 +16,11 @@ the reduced Dempster rule (Eq. 3):
 
 The rule is commutative and associative, so fusing a list of views left-to-right
 gives the same result regardless of order.
+
+Reference
+---------
+Han, Zhang, Fu, Zhou. "Trusted Multi-View Classification." ICLR 2021.
+https://openreview.net/forum?id=OOsR8BzCnl5 -- official code: https://github.com/Han-Zongbo/TMC
 """
 
 from __future__ import annotations

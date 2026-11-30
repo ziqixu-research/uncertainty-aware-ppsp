@@ -27,6 +27,13 @@ flowchart LR
     OA & OB & OC & OD & OE --> F{{Dempster's rule}} --> G["risk + uncertainty"]
 ```
 
+> **Built on Trusted Multi-View Classification (TMC).** The evidential multi-view fusion follows
+> Han et al., *Trusted Multi-View Classification*, ICLR 2021
+> ([paper](https://openreview.net/forum?id=OOsR8BzCnl5) · [arXiv](https://arxiv.org/abs/2102.02051) · [GitHub](https://github.com/Han-Zongbo/TMC)),
+> extended in *Trusted Multi-View Classification with Dynamic Evidential Fusion*, IEEE TPAMI 2022 ([arXiv](https://arxiv.org/abs/2204.11423)),
+> and on evidential deep learning by Sensoy et al., NeurIPS 2018 ([paper](https://arxiv.org/abs/1806.01768)).
+> This repository adapts the approach to tabular clinical and mobile-sensing data. Please cite these works too (see [Citation](#citation)).
+
 In the paper's prospective cohort of 782 surgical patients, the model reached **AUROC 0.739 / AUPRC 0.514** with well-calibrated risk estimates (Brier 0.202, log loss 0.613). Its uncertainty was informative: discrimination was substantially higher on low-uncertainty patients.
 
 ## Installation
@@ -106,8 +113,35 @@ tests/              unit tests (pytest)
 }
 ```
 
+This work builds on Trusted Multi-View Classification ([GitHub](https://github.com/Han-Zongbo/TMC)) and evidential deep learning. Please also cite:
+
+```bibtex
+@inproceedings{han2021trusted,
+  title     = {Trusted Multi-View Classification},
+  author    = {Han, Zongbo and Zhang, Changqing and Fu, Huazhu and Zhou, Joey Tianyi},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  url       = {https://openreview.net/forum?id=OOsR8BzCnl5}
+}
+
+@article{han2022trusted,
+  title     = {Trusted Multi-View Classification with Dynamic Evidential Fusion},
+  author    = {Han, Zongbo and Zhang, Changqing and Fu, Huazhu and Zhou, Joey Tianyi},
+  journal   = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year      = {2022},
+  publisher = {IEEE}
+}
+
+@inproceedings{sensoy2018evidential,
+  title     = {Evidential Deep Learning to Quantify Classification Uncertainty},
+  author    = {Sensoy, Murat and Kaplan, Lance and Kandemir, Melih},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2018}
+}
+```
+
 ## Acknowledgements
 
-The multi-view evidential fusion builds on **Trusted Multi-View Classification** by Han et al. ([ICLR 2021](https://arxiv.org/abs/2102.02051); [code](https://github.com/Han-Zongbo/TMC)) and on evidential deep learning by Sensoy et al. ([NeurIPS 2018](https://arxiv.org/abs/1806.01768)). Please cite these works as well if you use the method. This repository is an independent re-implementation for tabular clinical and mobile-sensing data.
+The multi-view evidential fusion, Dempster combination rule and loss follow the original **Trusted Multi-View Classification** paper and its official implementation, [github.com/Han-Zongbo/TMC](https://github.com/Han-Zongbo/TMC), which our paper also used. The code in this repository is an independent re-implementation for tabular clinical and mobile-sensing data; it is not affiliated with or endorsed by the TMC authors.
 
 Developed at the [AI for Health Institute](https://aihealth.wustl.edu/), Washington University in St. Louis.

@@ -6,6 +6,10 @@ per-view prediction and a per-view uncertainty ``u_v = K / S_v``.  The views are
 then fused with Dempster's rule, so views with low uncertainty for a given patient
 dominate that patient's final prediction.
 
+The architecture follows Trusted Multi-View Classification (Han et al., ICLR 2021;
+https://github.com/Han-Zongbo/TMC): per-view evidential heads, Dempster fusion,
+and a loss summed over every view plus the fused opinion.
+
 The estimator follows scikit-learn conventions (``fit`` / ``predict_proba``) but
 takes a ``dict`` of views instead of a single matrix.
 """
